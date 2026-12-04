@@ -367,7 +367,7 @@
            :hidden="!initLoadYN"
   >
     <img class="left-character-image" :src="randomEventInfo.TertiaryImage1URL"
-         :style="{ maxWidth: '629px', maxHeight: '853px', width: 'auto', height: 'auto' }"
+         :style="{ maxWidth: '629px', maxHeight: 'min(853px, calc(100vh - 70px))', width: 'auto', height: 'auto' }"
     />
     <!-- <img class="right-character-image" :src="imgUrl + '/right_chr.png'" /> -->
     <div class="title-wrapper">
@@ -375,7 +375,7 @@
 
     </div>
     <img class="right-character-image" :src="randomEventInfo.TertiaryImage2URL"
-         :style="{ maxWidth: '629px', maxHeight: '853px', width: 'auto', height: 'auto' }" />
+         :style="{ maxWidth: '629px', maxHeight: 'min(853px, calc(100vh - 70px))', width: 'auto', height: 'auto' }" />
 
     <div class="message-wrapper" :style="{'background-image' : 'url(' + imgUrl + '/bar.png)'}">
       <div :class="textClass" v-html="textSign"></div>
@@ -1224,7 +1224,9 @@
         var _height = window.innerHeight;
         var _width = window.innerWidth;
         // console.log("handle-resize : ", window.innerWidth, window.innerHeight);
-        if (_height < 900 || _width < 750) {
+        // 원본: 높이 900 미만 또는 폭 750 미만이면 숨김 → 랩탑(높이 700~860)에서 안 보였음
+        // 변경: 폭 1100 미만 또는 높이 560 미만일 때만 숨기고, 높이는 화면에 맞춰 줄여서(maxHeight) 보여줌
+        if (_height < 560 || _width < 1100) {
           $('.left-character-image').hide();
           $('.right-character-image').hide();
         } else {

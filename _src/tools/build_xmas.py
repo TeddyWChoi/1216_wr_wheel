@@ -7,7 +7,8 @@ L = lambda n: Image.open(os.path.join(S, 'layers', n)).convert('RGBA')
 B = lambda n: Image.open(os.path.join(S, n)).convert('RGBA')
 
 # 타이틀 595x171
-t = Image.new('RGBA', (595, 171)); t.alpha_composite(B('base_title.png'), (0, 28)); t.alpha_composite(L('title.png'))
+t = Image.new('RGBA', (595, 171)); base = B('base_title_panel.png'); base.alpha_composite(L('titletext.png'))  # 빈 간판 + 새 글자
+t.alpha_composite(base, (0, 28)); t.alpha_composite(L('title.png'))
 t.save(os.path.join(OUT, 'title.png'))
 
 # 버튼 5종

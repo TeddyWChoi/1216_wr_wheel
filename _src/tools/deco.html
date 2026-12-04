@@ -78,6 +78,13 @@ if (MODE === 'title') {
     snowCap(14, 581, T + 1, T + 7, 1) +
     holly(36, T + 10, .62, false) + holly(559, T + 10, .62, true) +
     sparkle(140, T - 2, 4) + sparkle(452, T + 1, 3.2) + sparkle(300, T - 6, 3.6));
+} else if (MODE === 'titletext') {
+  // 595x143: 빈 간판(base_title_panel.png) 위에 올릴 LUCKY WHEEL 글자 (빛 번짐 없음)
+  svg(595, 143,
+    '<defs><linearGradient id="goldTxt" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#fff3bf"/><stop offset=".42" stop-color="#ffd463"/><stop offset=".58" stop-color="#f2b23c"/><stop offset="1" stop-color="#ffcf6a"/></linearGradient>' +
+    '<filter id="tsh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.5" flood-color="#000" flood-opacity=".75"/></filter></defs>' +
+    '<text x="297.5" y="94" text-anchor="middle" font-family="DIN Condensed" font-weight="700" font-size="76" letter-spacing="1.5" fill="url(#goldTxt)" stroke="#7a4a10" stroke-width=".8" filter="url(#tsh)">LUCKY WHEEL</text>');
 } else if (MODE === 'btn') {
   // 246x246 버튼 위쪽 링에 눈 + 왼쪽 위 호랑가시
   var cx = 123, cy = 123, d = '', i, n = 60, a0 = -62, a1 = 62, P = [];
