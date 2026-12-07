@@ -32,7 +32,7 @@ window.WR_WHEEL_MOCK = {
     EventSubTitle: "Daily Free Spin",
     SubGroup: "ALL",
 
-    EventMainTitleImageURL: "images/title.png",          // 595x143  LUCKY WHEEL
+    EventMainTitleImageURL: "images/title.png",          // 793x230 (페이지에서 595폭으로 표시)  LUCKY WHEEL
     BackgroundImageURL: "images/bg.jpg",                 // 1920x1080 크리스마스 트리
     SubBackgroundImageURL: "images/light.png",           // 840x840 (휠 뒤 빛)
     TertiaryImage1URL: "images/left_chr.png",            // 770x956 루돌프
