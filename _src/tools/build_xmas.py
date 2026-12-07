@@ -7,7 +7,7 @@ L = lambda n: Image.open(os.path.join(S, 'layers', n)).convert('RGBA')
 B = lambda n: Image.open(os.path.join(S, n)).convert('RGBA')
 
 # 타이틀 595x171
-t = Image.new('RGBA', (595, 171)); base = B('base_title_panel.png'); base.alpha_composite(L('titletext.png'))  # 빈 간판 + 새 글자
+t = Image.new('RGBA', (595, 171)); base = B('base_title_font.png')  # 사용자 지정 기본 폰트 타이틀(2026-12-07). 이전: base_title_panel.png + titletext.png
 t.alpha_composite(base, (0, 28)); t.alpha_composite(L('title.png'))
 t.save(os.path.join(OUT, 'title.png'))
 
