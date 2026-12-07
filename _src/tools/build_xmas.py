@@ -29,5 +29,6 @@ for y in range(554):
 w.alpha_composite(fl); w.save(os.path.join(OUT, 'wheel_board.png'))
 
 # 배경: 눈 내리는 레이어
-bg = B('base_bg.jpg'); bg.alpha_composite(L('snow.png')); bg.convert('RGB').save(os.path.join(OUT, 'bg.jpg'), quality=88)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from night_bg import night, tree_lights
+bg = tree_lights(night(B('base_bg.jpg'))); bg.alpha_composite(L('snow.png')); bg.convert('RGB').save(os.path.join(OUT, 'bg.jpg'), quality=88)
 print('done')
