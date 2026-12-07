@@ -113,5 +113,21 @@ if (MODE === 'title') {
   var g = '', j;
   for (j = 0; j < 140; j++) g += flake(f(20 + rnd() * 514), f(20 + rnd() * 514), (.5 + rnd() * .7).toFixed(2), (.10 + rnd() * .14).toFixed(2));
   svg(554, 554, g);
+} else if (MODE === 'fsign') {
+  // 플로팅 배너 간판 장식 793x230: 간판(793x190)을 y=40 에 두는 전제
+  var T2 = 40;
+  svg(793, 230,
+    snowCap(22, 771, T2 - 3, T2 + 6, 1) +
+    holly(34, T2 + 8, .72, false) + holly(759, T2 + 8, .72, true) +
+    sparkle(220, T2 - 6, 4.2) + sparkle(560, T2 - 4, 3.6) + sparkle(396, T2 - 9, 3.2));
+} else if (MODE === 'fsnow') {
+  // 802x848 플로팅 배너용 눈송이 + 가장자리 어둡게
+  var t = '<radialGradient id="vig" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>' +
+    '<linearGradient id="btm" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#0a0503" stop-opacity="0"/><stop offset="1" stop-color="#0a0503" stop-opacity=".75"/></linearGradient>' +
+    '<rect width="802" height="848" fill="url(#vig)"/><rect width="802" height="848" fill="url(#btm)"/>';
+  for (var q = 0; q < 170; q++) { var rr2 = .8 + Math.pow(rnd(), 3) * 3.6;
+    t += '<circle cx="' + f(rnd() * 802) + '" cy="' + f(rnd() * 848) + '" r="' + f(rr2) + '" fill="#fff" opacity="' + f(.35 + rnd() * .55) + '"' + (rr2 > 3 ? ' filter="url(#soft)"' : '') + '/>'; }
+  for (q = 0; q < 10; q++) t += '<circle cx="' + f(rnd() * 802) + '" cy="' + f(rnd() * 600) + '" r="' + f(5 + rnd() * 6) + '" fill="#fff" opacity="' + f(.2 + rnd() * .25) + '" filter="url(#soft2)"/>';
+  svg(802, 848, t);
 }
 </script></body></html>
